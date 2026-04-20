@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="SimpleMediator.Application/SimpleMediator.Application.csproj" />
+    <Project Path="SimpleMediator.Domain/SimpleMediator.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Core/Infrastructure/">
+    <Project Path="SimpleMediator.Infrastructure.DataAccess/SimpleMediator.Infrastructure.DataAccess.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="SimpleMediator.Api/SimpleMediator.API.csproj" />
+  </Folder>
+</Solution>
