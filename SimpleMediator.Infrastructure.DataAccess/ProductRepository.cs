@@ -38,6 +38,12 @@ public class ProductRepository : IProductRepository
         return Task.FromResult(newId);
     }
 
+    public Task SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        // Simulated EF Core SaveChanges call covering both repos if using DB Context
+        return Task.CompletedTask;
+    }
+
     public Task UpdateAsync(Product product, CancellationToken cancellationToken = default)
     {
         var existing = _products.FirstOrDefault(p => p.Id == product.Id);
@@ -63,3 +69,4 @@ public class ProductRepository : IProductRepository
         return Task.CompletedTask;
     }
 }
+

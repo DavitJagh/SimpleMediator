@@ -1,3 +1,4 @@
+using SimpleMediator.Application;
 
 namespace SimpleMatiatorProject
 {
@@ -11,8 +12,11 @@ namespace SimpleMatiatorProject
 
             builder.Services.AddControllers();
 
+            builder.Services.AddSingleton<SimpleMediator.Domain.Abstraction.IOrderRepository, SimpleMediator.Infrastructure.DataAccess.OrderRepository>();
             builder.Services.AddSingleton<SimpleMediator.Domain.Abstraction.IProductRepository, SimpleMediator.Infrastructure.DataAccess.ProductRepository>();
-            builder.Services.AddMediator();
+
+            // Register Application Layer Services (Mediator, Behaviors, Validators)
+            builder.Services.AddApplication();
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -38,7 +42,7 @@ namespace SimpleMatiatorProject
 
             app.MapGet("/api/minimal/products", async (Mediator.IMediator mediator, CancellationToken ct) => 
             {
-                var result = await mediator.Send(new SimpleMediator.Application.Products.Queries.GetProducts.GetProductsQuery(), ct);
+                var result = await mediator.Send(new SimpleMediator.Application.Products.Queries.GetProductsQuery(), ct);
                 return Microsoft.AspNetCore.Http.Results.Ok(result.Data);
             })
             .WithName("GetProductsMinimal");

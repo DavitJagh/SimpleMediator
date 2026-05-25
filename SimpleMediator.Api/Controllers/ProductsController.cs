@@ -1,11 +1,8 @@
 using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using SimpleMediator.Application.Products;
-using SimpleMediator.Application.Products.Commands.CreateProduct;
-using SimpleMediator.Application.Products.Commands.DeleteProduct;
-using SimpleMediator.Application.Products.Commands.UpdateProduct;
-using SimpleMediator.Application.Products.Queries.GetProductById;
-using SimpleMediator.Application.Products.Queries.GetProducts;
+using SimpleMediator.Application.Products.Commands;
+using SimpleMediator.Application.Products.Queries;
 
 namespace SimpleMediator.API.Controllers;
 
@@ -98,3 +95,4 @@ public class ProductsController(IMediator mediator) : ControllerBase
         return response;
     }
 }
+

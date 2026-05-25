@@ -1,11 +1,11 @@
-﻿using SimpleMediator.Domain.Models;
+using SimpleMediator.Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace SimpleMediator.Domain.Abstraction;
 
-public interface IProductRepository
+public interface IProductRepository : IUnitOfWork
 {
     Task<IEnumerable<Product>> GetAllAsync(CancellationToken cancellationToken = default);
     Task<Product?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
@@ -13,3 +13,4 @@ public interface IProductRepository
     Task UpdateAsync(Product product, CancellationToken cancellationToken = default);
     Task DeleteAsync(int id, CancellationToken cancellationToken = default);
 }
+

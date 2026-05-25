@@ -9,4 +9,5 @@
   <Folder Name="/Presentation/">
     <Project Path="SimpleMediator.Api/SimpleMediator.API.csproj" />
   </Folder>
+  <Project Path="SimpleMediator.UnitTests/SimpleMediator.UnitTests.csproj" />
 </Solution>
